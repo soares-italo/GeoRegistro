@@ -18,7 +18,7 @@ public class MapaActivity extends Activity {
     private DatabaseHelper db;
     @Override public void onCreate(Bundle b) {
         super.onCreate(b);
-        Configuration config = Configuration.getInstance();
+        org.osmdroid.config.IConfigurationProvider config = Configuration.getInstance();
         config.load(this, getSharedPreferences("mapa", MODE_PRIVATE));
         config.setUserAgentValue(getPackageName()+"/1.0");
         config.setOsmdroidBasePath(new File(getCacheDir(), "osmdroid"));
